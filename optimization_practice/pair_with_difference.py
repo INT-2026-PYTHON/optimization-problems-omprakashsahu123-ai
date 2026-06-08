@@ -79,3 +79,29 @@ overall O(n) algorithm.
 =================================================
 
 """
+def has_pair_brute(nums, k):
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if abs(nums[i] - nums[j]) == k:
+                return True
+    return False
+
+
+def has_pair_fast(nums, k):
+    num_set = set(nums)
+
+    for i in nums:
+        if (i + k) in num_set or (i - k) in num_set:
+            return True
+
+    return False
+
+
+nums = [1, 5, 3, 4, 2]
+k = 3
+
+brute_result = has_pair_brute(nums, k)
+fast_result = has_pair_fast(nums, k)
+
+print("Brute Force:", brute_result, "# O(n^2)")
+print("Optimized:  ", fast_result, "# O(n)")
